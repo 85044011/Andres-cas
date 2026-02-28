@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andrés Castro - App 100% Accesible e Inclusiva</title>
+    <style>
+        /* VARIABLES Y MODOS */
+        :root {
+            --primary: #1a5f2a;
+            --secondary: #d4af37;
+            --accent: #c41e3a;
+            --dark: #1a1a1a;
+            --light: #f5f5f5;
+            --deaf-blue: #00BFFF;
+        }
+
+        body.high-contrast {
+            background: #000 !important;
+            color: #fff !important;
+        }
+
+        body.high-contrast .section {
+            background: #000 !important;
+            color: #fff !important;
+            border: 3px solid #fff !important;
+        }
+
+        body.large-text {
+            font-size: 1.3em;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            color: var(--dark);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* BOTÓN DE ACCESIBILIDAD */
+        .accessibility-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 50px;
+            height: 50px;
+            background: white;
+            border: 3px solid var(--deaf-blue);
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10002;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+
+        .accessibility-toggle:hover {
+            transform: scale(1.1);
+            background: var(--deaf-blue);
+        }
+
+        /* PANEL DE ACCESIBILIDAD */
+        .accessibility-panel {
+            position: fixed;
+            top: 80px;
+            left: 20px;
+            background: rgba(255,255,255,0.98);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 10001;
+            width: 280px;
+            border: 3px solid var(--deaf-blue);
+            display: none;
+        }
+
+        .accessibility-panel.active {
+            display: block;
+            animation: slideDown 0.3s;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .accessibility-panel h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .accessibility-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.95em;
+            transition: all 0.3s;
+            text-align: left;
+        }
+
+        .accessibility-btn:hover {
+            background: var(--deaf-blue);
+            color: white;
+            border-color: var(--deaf-blue);
+        }
+
+        .accessibility-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .close-panel {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            font-size: 1.3em;
+            cursor: pointer;
+            color: #666;
+        }
+
+        /* PANTALLA DE INICIO */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+
+        #splash-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .splash-content {
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .splash-title {
+            color: var(--secondary);
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+        }
+
+        .hero-image-container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto 30px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            border: 4px solid var(--secondary);
+        }
+
+        .hero-image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .menu-button {
+            background: linear-gradient(135deg, var(--secondary) 0%, #f4d03f 100%);
+            color: var(--dark);
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.4em;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+            transition: all 0.3s;
+        }
+
+        .menu-button:hover {
+            transform: translateY(-3px) scale(1.05);
+        }
+
+        /* MENÚ PRINCIPAL */
+        #main-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 9999;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        #main-menu.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .menu-header {
+            color: var(--secondary);
+            font-size: 2em;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .menu-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: 3px solid transparent;
+            border-radius: 15px;
+            padding: 20px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: white;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px) scale(1.05);
+            border-color: var(--secondary);
+        }
+
+        .menu-item-icon {
+            font-size: 2.5em;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .menu-item-text {
+            font-size: 0.95em;
+            font-weight: bold;
+        }
+
+        .close-menu-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5em;
+            cursor: pointer;
+        }
+
+        /* CONTENIDO PRINCIPAL */
+        #main-content {
+            display: none;
+        }
+
+        #main-content.active {
+            display: block;
+        }
+
+        .back-to-menu {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-size: 1em;
+            cursor: pointer;
+            z-index: 1000;
+        }
+
+        .content-header {
+            text-align: center;
+            color: white;
+            padding: 30px 20px;
+            background: rgba(0,0,0,0.4);
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 10px 18px;
+            border: none;
+            background: white;
+            color: var(--primary);
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            font-size: 0.85em;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .section {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        /* SECCIÓN COLOREAR - CORREGIDA */
+        .coloring-intro {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .coloring-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .coloring-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border: 3px solid #ddd;
+            transition: all 0.3s;
+        }
+
+        .coloring-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary);
+        }
+
+        .coloring-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: #f8f9fa;
+            display: block;
+            border-bottom: 4px solid var(--secondary);
+        }
+
+        .coloring-info {
+            padding: 15px;
+            background: var(--light);
+        }
+
+        .coloring-info h3 {
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .coloring-info p {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .btn-download {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9em;
+            width: 100%;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-download:hover {
+            background: #0f4d1a;
+        }
+
+        /* PALETA DE COLORES DIGITAL */
+        .digital-paint-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            border: 2px solid var(--secondary);
+        }
+
+        .color-palette {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .color-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .color-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .color-btn.selected {
+            border-color: var(--dark);
+            transform: scale(1.3);
+            box-shadow: 0 0 0 3px var(--secondary);
+        }
+
+        .drawing-area {
+            width: 100%;
+            height: 300px;
+            border: 3px dashed #ccc;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            background: white;
+            margin: 15px 0;
+        }
+
+        .drawing-placeholder {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #999;
+        }
+
+        /* STICKERS */
+        .stickers-panel {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .stickers-grid {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .sticker-btn {
+            width: 50px;
+            height: 50px;
+            font-size: 1.8em;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .sticker-btn:hover {
+            transform: scale(1.2);
+            border-color: var(--secondary);
+        }
+
+        /* JUEGOS */
+        .game-section-intro {
+            background: linear-gradient(135deg, var(--deaf-blue) 0%, #87CEEB 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .game-container {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .memory-grid {
+            display: grid;
+            gap: 15px;
+            max-width: 500px;
+            margin: 20px auto;
+        }
+
+        .memory-grid.easy { grid-template-columns: repeat(3, 1fr); }
+        .memory-grid.medium { grid-template-columns: repeat(4, 1fr); }
+        .memory-grid.hard { grid-template-columns: repeat(5, 1fr); }
+
+        .memory-card {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .memory-card.flipped {
+            background: white;
+            border-color: var(--primary);
+        }
+
+        .memory-card.matched {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+
+        .sequence-display {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .sequence-item {
+            width: 80px;
+            height: 80px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .sequence-red { background: #ff6b6b; }
+        .sequence-blue { background: #4ecdc4; }
+        .sequence-green { background: #95e1d3; }
+        .sequence-yellow { background: #ffd93d; }
+        .sequence-purple { background: #a29bfe; }
+        .sequence-orange { background: #fd79a8; }
+
+        .sequence-item.active {
+            border-color: white;
+            box-shadow: 0 0 30px rgba(255,255,255,0.8);
+            transform: scale(1.15);
+        }
+
+        .puzzle-grid {
+            display: grid;
+            gap: 3px;
+            margin: 20px auto;
+            background: #333;
+            padding: 5px;
+            border-radius: 10px;
+        }
+
+        .puzzle-grid.easy { grid-template-columns: repeat(3, 1fr); max-width: 300px; }
+        .puzzle-grid.medium { grid-template-columns: repeat(4, 1fr); max-width: 400px; }
+        .puzzle-grid.hard { grid-template-columns: repeat(5, 1fr); max-width: 500px; }
+
+        .puzzle-piece {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, var(--primary), #2d8a3e);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .puzzle-piece.empty {
+            background: transparent;
+            cursor: default;
+        }
+
+        .lsn-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .lsn-card {
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid #e0e0e0;
+        }
+
+        .lsn-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--deaf-blue);
+        }
+
+        .lsn-sign {
+            font-size: 2.5em;
+            margin-bottom: 8px;
+        }
+
+        /* UTILIDADES */
+        .level-selector {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .level-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--primary);
+            background: white;
+            color: var(--primary);
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .level-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .game-stats {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .progress-bar-visual {
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill-visual {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .game-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s;
+        }
+
+        .game-btn:hover {
+            background: #0f4d1a;
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 600px) {
+            .accessibility-panel { width: 90%; left: 5%; }
+            .splash-title { font-size: 2em; }
+            .coloring-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- BOTÓN DE ACCESIBILIDAD -->
+    <button class="accessibility-toggle" onclick="toggleAccessibilityPanel()" title="Opciones de accesibilidad">
+        ♿
+    </button>
+
+    <!-- PANEL DE ACCESIBILIDAD -->
+    <div class="accessibility-panel" id="accessibilityPanel">
+        <button class="close-panel" onclick="toggleAccessibilityPanel()">✕</button>
+        <h4>♿ Accesibilidad</h4>
+        <button class="accessibility-btn" onclick="toggleHighContrast()" id="btnContrast">
+            👁️ Alto Contraste
+        </button>
+        <button class="accessibility-btn" onclick="toggleLargeText()" id="btnLargeText">
+            🔤 Texto Grande
+        </button>
+        <button class="accessibility-btn" onclick="toggleColorblindMode()" id="btnColorblind">
+            🎨 Modo Daltónico
+        </button>
+        <button class="accessibility-btn active" onclick="toggleVibration()" id="btnVibration">
+            📳 Vibración: ON
+        </button>
+    </div>
+
+    <!-- PANTALLA DE INICIO -->
+    <div id="splash-screen">
+        <div class="splash-content">
+            <h1 class="splash-title">🎖️ Andrés Castro</h1>
+            <p style="color: white; font-size: 1.2em; margin-bottom: 20px;">
+                Héroe Nacional de Nicaragua
+            </p>
+            
+            <div class="hero-image-container">
+                <img src="https://kimi-web-img.moonshot.cn/img/upload.wikimedia.org/2085c23bcbb80102b8b005148ff23514463dfe85.jpg" 
+                     alt="La Pedrada de Andrés Castro">
+                <div style="background: rgba(0,0,0,0.7); color: white; padding: 15px; font-style: italic;">
+                    "La Pedrada" - 14 de septiembre de 1856
+                </div>
+            </div>
+
+            <button class="menu-button" onclick="showMenu()">
+                <span>☰</span>
+                <span>MENÚ PRINCIPAL</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- MENÚ PRINCIPAL -->
+    <div id="main-menu">
+        <button class="close-menu-btn" onclick="closeMenu()">✕</button>
+        <h2 class="menu-header">📚 Selecciona una sección</h2>
+        
+        <div class="menu-grid">
+            <div class="menu-item" onclick="openSection('biografia')">
+                <span class="menu-item-icon">📖</span>
+                <span class="menu-item-text">Biografía</span>
+            </div>
+            <div class="menu-item" onclick="openSection('galeria')">
+                <span class="menu-item-icon">🖼️</span>
+                <span class="menu-item-text">Galería</span>
+            </div>
+            <div class="menu-item" onclick="openSection('colorear')" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                <span class="menu-item-icon">🎨</span>
+                <span class="menu-item-text">Colorea</span>
+            </div>
+            <div class="menu-item" onclick="openSection('batalla')">
+                <span class="menu-item-icon">⚔️</span>
+                <span class="menu-item-text">La Batalla</span>
+            </div>
+            <div class="menu-item" onclick="openSection('legado')">
+                <span class="menu-item-icon">🏆</span>
+                <span class="menu-item-text">Legado</span>
+            </div>
+            <div class="menu-item" onclick="openSection('juego-memory')">
+                <span class="menu-item-icon">🧩</span>
+                <span class="menu-item-text">Juego: Memory</span>
+            </div>
+            <div class="menu-item" onclick="openSection('juego-secuencia')">
+                <span class="menu-item-icon">🎯</span>
+                <span class="menu-item-text">Juego: Secuencia</span>
+            </div>
+            <div class="menu-item" onclick="openSection('juego-puzzle')">
+                <span class="menu-item-icon">🖼️</span>
+                <span class="menu-item-text">Juego: Puzzle</span>
+            </div>
+            <div class="menu-item" onclick="openSection('juego-lsn')">
+                <span class="menu-item-icon">🤟</span>
+                <span class="menu-item-text">Aprende LSN</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div id="main-content" class="container">
+        <button class="back-to-menu" onclick="showMenu()">☰ Menú</button>
+        
+        <div class="content-header">
+            <h1>🎖️ Andrés Castro</h1>
+            <p>Héroe Nacional de Nicaragua</p>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-btn active" onclick="showSection('biografia')">📖 Biografía</button>
+            <button class="nav-btn" onclick="showSection('galeria')">🖼️ Galería</button>
+            <button class="nav-btn" onclick="showSection('colorear')">🎨 Colorea</button>
+            <button class="nav-btn" onclick="showSection('batalla')">⚔️ Batalla</button>
+            <button class="nav-btn" onclick="showSection('legado')">🏆 Legado</button>
+        </div>
+
+        <!-- SECCIÓN BIOGRAFÍA -->
+        <div id="biografia" class="section active">
+            <h2 style="color: var(--primary); margin-bottom: 20px;">📖 Biografía</h2>
+            <div style="background: linear-gradient(135deg, var(--primary), #2d8a3e); color: white; padding: 25px; border-radius: 15px; margin-bottom: 20px;">
+                <h3>🌟 El Héroe de la Pedrada</h3>
+                <p style="margin-top: 10px; line-height: 1.6;">
+                    Sargento Primero <strong>Andrés Castro Estrada</strong> (1831-1882), 
+                    símbolo máximo de valentía nicaragüense.
+                </p>
+            </div>
+            <p>Contenido de biografía...</p>
+        </div>
+
+        <!-- SECCIÓN GALERÍA -->
+        <div id="galeria" class="section">
+            <h2 style="color: var(--primary); text-align: center; margin-bottom: 20px;">🖼️ Galería Histórica</h2>
+            <p>Galería de imágenes...</p>
+        </div>
+
+        <!-- SECCIÓN COLOREAR - CORREGIDA Y COMPLETA -->
+        <div id="colorear" class="section">
+            <div class="coloring-intro">
+                <h2>🎨 Colorea al Héroe</h2>
+                <p style="margin-top: 10px; font-size: 1.1em;">
+                    Descarga estas imágenes para colorear y aprende sobre los colores patrios 
+                    mientras te diviertes. ¡Usa los stickers para decorar tus creaciones!
+                </p>
+            </div>
+
+            <!-- LIENZO DIGITAL -->
+            <div class="digital-paint-section">
+                <h3 style="text-align: center; color: var(--primary); margin-bottom: 15px;">🖌️ Lienzo Digital con Stickers</h3>
+                
+                <div class="color-palette">
+                    <div class="color-btn selected" style="background: #0066cc;" onclick="selectTool('color', '#0066cc', this)" title="Azul - Justicia"></div>
+                    <div class="color-btn" style="background: #ffffff; border: 2px solid #ddd;" onclick="selectTool('color', '#ffffff', this)" title="Blanco - Paz"></div>
+                    <div class="color-btn" style="background: #1a5f2a;" onclick="selectTool('color', '#1a5f2a', this)" title="Verde - Esperanza"></div>
+                    <div class="color-btn" style="background: #d4af37;" onclick="selectTool('color', '#d4af37', this)" title="Amarillo - Prosperidad"></div>
+                    <div class="color-btn" style="background: #c41e3a;" onclick="selectTool('color', '#c41e3a', this)" title="Rojo - Valor"></div>
+                    <div class="color-btn" style="background: #8b4513;" onclick="selectTool('color', '#8b4513', this)" title="Café - Tierra"></div>
+                </div>
+
+                <div class="stickers-panel">
+                    <h4 style="text-align: center; margin-bottom: 10px;">🏷️ Stickers Especiales</h4>
+                    <div class="stickers-grid">
+                        <button class="sticker-btn" onclick="selectTool('sticker', '⭐', this)">⭐</button>
+                        <button class="sticker-btn" onclick="selectTool('sticker', '🎖️', this)">🎖️</button>
+                        <button class="sticker-btn" onclick="selectTool('sticker', '🇳🇮', this)">🇳🇮</button>
+                        <button class="sticker-btn" onclick="selectTool('sticker', '⚔️', this)">⚔️</button>
+                        <button class="sticker-btn" onclick="selectTool('sticker', '🛡️', this)">🛡️</button>
+                        <button class="sticker-btn" onclick="selectTool('sticker', '💪', this)">💪</button>
+                    </div>
+                </div>
+
+                <div class="drawing-area" id="drawingArea" onclick="paintOnCanvas(event)">
+                    <div class="drawing-placeholder" id="placeholder">
+                        <div style="font-size: 3em;">🎨</div>
+                        <h4>¡Tu Lienzo Digital!</h4>
+                        <p>Selecciona color o sticker y toca aquí</p>
+                    </div>
+                </div>
+
+                <div style="text-align: center;">
+                    <button class="game-btn" onclick="clearCanvas()">🧹 Limpiar</button>
+                </div>
+            </div>
+
+            <!-- IMÁGENES PARA COLOREAR -->
+            <h3 style="color: var(--primary); margin: 30px 0 20px; text-align: center;">📄 Imágenes para Imprimir y Colorear</h3>
+            
+            <div class="coloring-grid">
+                <!-- 1. Soldado de la época -->
+                <div class="coloring-card">
+                    <img src="https://kimi-web-img.moonshot.cn/img/coloringonly.com/5af19c816617271779a78a2d8eeeed2aed71655e.jpg" 
+                         alt="Soldado colonial para colorear"
+                         onerror="this.src='https://via.placeholder.com/300x200/667eea/ffffff?text=Soldado+de+la+Epoca'">
+                    <div class="coloring-info">
+                        <h3>🎖️ Soldado de la Época</h3>
+                        <p>Un soldado con uniforme similar al que usaba Andrés Castro. ¡Colorea su uniforme de campaña!</p>
+                        <button class="btn-download" onclick="downloadImage('https://kimi-web-img.moonshot.cn/img/coloringonly.com/5af19c816617271779a78a2d8eeeed2aed71655e.jpg', 'soldado-castro.jpg')">
+                            ⬇️ Descargar para Imprimir
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. Soldado con fusil -->
+                <div class="coloring-card">
+                    <img src="https://kimi-web-img.moonshot.cn/img/coloringonly.com/e5ed25a7103d4763fd5e846500fccd5437f5a2c8.jpg" 
+                         alt="Soldado con fusil para colorear"
+                         onerror="this.src='https://via.placeholder.com/300x200/764ba2/ffffff?text=Soldado+con+Fusil'">
+                    <div class="coloring-info">
+                        <h3>⚔️ Soldado con Fusil</h3>
+                        <p>Representa a Castro con su fusil de chispa. ¡No olvides el color del arma de madera!</p>
+                        <button class="btn-download" onclick="downloadImage('https://kimi-web-img.moonshot.cn/img/coloringonly.com/e5ed25a7103d4763fd5e846500fccd5437f5a2c8.jpg', 'soldado-fusil.jpg')">
+                            ⬇️ Descargar para Imprimir
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. Bandera de Nicaragua -->
+                <div class="coloring-card">
+                    <img src="https://kimi-web-img.moonshot.cn/img/cdn.supercoloring.com/e495f438de65e40a607acae494b552f2b988cbc9.png" 
+                         alt="Bandera de Nicaragua para colorear"
+                         onerror="this.src='https://via.placeholder.com/300x200/0066cc/ffffff?text=Bandera+Nicaragua'">
+                    <div class="coloring-info">
+                        <h3>🇳🇮 Bandera de Nicaragua</h3>
+                        <p>La bandera nacional. Recuerda: Dos franjas azules y una blanca en medio.</p>
+                        <button class="btn-download" onclick="downloadImage('https://kimi-web-img.moonshot.cn/img/cdn.supercoloring.com/e495f438de65e40a607acae494b552f2b988cbc9.png', 'bandera-nicaragua.png')">
+                            ⬇️ Descargar para Imprimir
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4. Escudo de Nicaragua -->
+                <div class="coloring-card">
+                    <img src="https://kimi-web-img.moonshot.cn/img/coloringonly.com/2aa1d8628b492268872824e88cc9392d17c5cb84.jpg" 
+                         alt="Escudo de Nicaragua para colorear"
+                         onerror="this.src='https://via.placeholder.com/300x200/1a5f2a/ffffff?text=Escudo+Nacional'">
+                    <div class="coloring-info">
+                        <h3>🛡️ Escudo Nacional</h3>
+                        <p>El escudo con los 5 volcanes y el gorro frigio. Símbolo de libertad centroamericana.</p>
+                        <button class="btn-download" onclick="downloadImage('https://kimi-web-img.moonshot.cn/img/coloringonly.com/2aa1d8628b492268872824e88cc9392d17c5cb84.jpg', 'escudo-nicaragua.jpg')">
+                            ⬇️ Descargar para Imprimir
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 5. Diseño creativo bandera -->
+                <div class="coloring-card">
+                    <img src="https://kimi-web-img.moonshot.cn/img/coloringonly.com/ef9578b9a6f055efd97a4a4a61c2d08ba02e2a92.jpg" 
+                         alt="Diseño creativo bandera"
+                         onerror="this.src='https://via.placeholder.com/300x200/d4af37/ffffff?text=Diseno+Creativo'">
+                    <div class="coloring-info">
+                        <h3>✏️ Diseño Creativo</h3>
+                        <p>Un diseño artístico de la bandera. ¡Perfecto para practicar los colores patrios!</p>
+                        <button class="btn-download" onclick="downloadImage('https://kimi-web-img.moonshot.cn/img/coloringonly.com/ef9578b9a6f055efd97a4a4a61c2d08ba02e2a92.jpg', 'bandera-creativa.jpg')">
+                            ⬇️ Descargar para Imprimir
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 6. Soldado valiente -->
+                <div class="coloring-card">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.justcolor.net/36848a8e9e424fbf2716a9c62a3a0621ac6995c8.jpeg" 
+                         alt="Soldado valiente para colorear"
+                         onerror="this.src='https://via.placeholder.com/300x200/c41e3a/ffffff?text=Soldado+Valiente'">
+                    <div class="coloring-info">
+                        <h3>🪖 Soldado Valiente</h3>
+                        <p>Un soldado en posición de atención. Representa la disciplina militar de Castro.</p>
+                        <button class="btn-download" onclick="downloadImage('https://kimi-web-img.moonshot.cn/img/www.justcolor.net/36848a8e9e424fbf2716a9c62a3a0621ac6995c8.jpeg', 'soldado-valiente.jpeg')">
+                            ⬇️ Descargar para Imprimir
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INSTRUCCIONES -->
+            <div style="background: #e3f2fd; padding: 20px; border-radius: 15px; margin-top: 25px; border-left: 5px solid var(--deaf-blue);">
+                <h4 style="color: var(--primary); margin-bottom: 10px;">🖨️ Instrucciones de Impresión:</h4>
+                <ol style="margin-left: 20px; line-height: 1.8;">
+                    <li>Haz clic en "Descargar" en la imagen que quieras</li>
+                    <li>Guarda el archivo en tu dispositivo</li>
+                    <li>Abre la imagen y selecciona imprimir (o lleva a una papelería)</li>
+                    <li>Usa papel blanco tamaño carta (8.5 x 11 pulgadas)</li>
+                    <li>¡Colorea con crayones, colores o marcadores!</li>
+                </ol>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; padding: 20px; border-radius: 15px; margin-top: 20px; text-align: center;">
+                <h3 style="margin-bottom: 10px;">🏆 Concurso de Coloreado</h3>
+                <p>¿Coloreaste alguna de estas imágenes? ¡Muestra tu arte! 
+                Usa los colores patrios y representa la valentía de Andrés Castro.</p>
+            </div>
+        </div>
+
+        <!-- OTRAS SECCIONES... -->
+        <div id="batalla" class="section">
+            <h2 style="color: var(--primary); text-align: center;">⚔️ La Batalla de San Jacinto</h2>
+            <p>Información sobre la batalla...</p>
+        </div>
+
+        <div id="legado" class="section">
+            <h2 style="color: var(--primary); text-align: center;">🏆 Legado</h2>
+            <p>Reconocimientos...</p>
+        </div>
+
+        <!-- JUEGOS (secciones individuales) -->
+        <div id="juego-memory" class="section">
+            <div class="game-section-intro">
+                <h2>🧩 Memory Visual</h2>
+                <p>Encuentra los pares iguales</p>
+            </div>
+            <div class="game-container">
+                <div class="level-selector">
+                    <button class="level-btn active" onclick="setMemoryLevel('easy')">Fácil</button>
+                    <button class="level-btn" onclick="setMemoryLevel('medium')">Medio</button>
+                    <button class="level-btn" onclick="setMemoryLevel('hard')">Difícil</button>
+                </div>
+                <div class="memory-grid easy" id="memoryGrid"></div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="game-btn" onclick="initMemoryGame()">🔄 Nuevo</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="juego-secuencia" class="section">
+            <div class="game-section-intro" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                <h2>🎯 Secuencia Visual</h2>
+                <p>Memoriza y repite</p>
+            </div>
+            <div class="game-container">
+                <div class="sequence-display">
+                    <div class="sequence-item sequence-red" data-color="red" onclick="handleSequenceClick('red')">🔴</div>
+                    <div class="sequence-item sequence-blue" data-color="blue" onclick="handleSequenceClick('blue')">🔵</div>
+                    <div class="sequence-item sequence-green" data-color="green" onclick="handleSequenceClick('green')">🟢</div>
+                    <div class="sequence-item sequence-yellow" data-color="yellow" onclick="handleSequenceClick('yellow')">🟡</div>
+                </div>
+                <div style="text-align: center;">
+                    <button class="game-btn" onclick="startSequenceGame()">▶️ Iniciar</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="juego-puzzle" class="section">
+            <div class="game-section-intro" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                <h2>🖼️ Rompecabezas</h2>
+                <p>Ordena las piezas</p>
+            </div>
+            <div class="game-container">
+                <div class="puzzle-grid easy" id="puzzleGrid"></div>
+                <div style="text-align: center;">
+                    <button class="game-btn" onclick="initPuzzle()">🔄 Nuevo</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="juego-lsn" class="section">
+            <div class="game-section-intro" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: var(--dark);">
+                <h2>🤟 Aprende LSN</h2>
+                <p>Lengua de Señas Nicaragüense</p>
+            </div>
+            <div class="lsn-grid">
+                <div class="lsn-card" onclick="alert('Héroe: Mano en pecho + arriba')">
+                    <div class="lsn-sign">🦸‍♂️</div>
+                    <div class="lsn-text">Héroe</div>
+                </div>
+                <div class="lsn-card" onclick="alert('Batalla: Puños chocando')">
+                    <div class="lsn-sign">⚔️</div>
+                    <div class="lsn-text">Batalla</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // VARIABLES GLOBALES
+        let currentSection = 'biografia';
+        let vibrationEnabled = true;
+        let currentTool = 'color';
+        let selectedColor = '#0066cc';
+        let selectedSticker = '⭐';
+
+        // PANEL DE ACCESIBILIDAD
+        function toggleAccessibilityPanel() {
+            document.getElementById('accessibilityPanel').classList.toggle('active');
+        }
+
+        function toggleHighContrast() {
+            document.body.classList.toggle('high-contrast');
+            document.getElementById('btnContrast').classList.toggle('active');
+        }
+
+        function toggleLargeText() {
+            document.body.classList.toggle('large-text');
+            document.getElementById('btnLargeText').classList.toggle('active');
+        }
+
+        function toggleColorblindMode() {
+            document.body.classList.toggle('colorblind-friendly');
+            document.getElementById('btnColorblind').classList.toggle('active');
+        }
+
+        function toggleVibration() {
+            vibrationEnabled = !vibrationEnabled;
+            const btn = document.getElementById('btnVibration');
+            btn.textContent = vibrationEnabled ? '📳 Vibración: ON' : '📳 Vibración: OFF';
+            btn.classList.toggle('active', vibrationEnabled);
+        }
+
+        function vibrate(pattern) {
+            if (vibrationEnabled && navigator.vibrate) {
+                navigator.vibrate(pattern);
+            }
+        }
+
+        // NAVEGACIÓN
+        function showMenu() {
+            document.getElementById('splash-screen').classList.add('hidden');
+            document.getElementById('main-menu').classList.add('active');
+            document.getElementById('main-content').classList.remove('active');
+        }
+
+        function closeMenu() {
+            document.getElementById('main-menu').classList.remove('active');
+            if (currentSection) {
+                document.getElementById('main-content').classList.add('active');
+            }
+        }
+
+        function openSection(sectionId) {
+            currentSection = sectionId;
+            document.getElementById('main-menu').classList.remove('active');
+            document.getElementById('splash-screen').classList.add('hidden');
+            document.getElementById('main-content').classList.add('active');
+            
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            
+            const section = document.getElementById(sectionId);
+            if (section) section.classList.add('active');
+            
+            if (sectionId === 'juego-memory') initMemoryGame();
+            if (sectionId === 'juego-puzzle') initPuzzle();
+        }
+
+        function showSection(sectionId) {
+            currentSection = sectionId;
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // COLOREAR - FUNCIONES
+        function selectTool(type, value, element) {
+            currentTool = type;
+            document.querySelectorAll('.color-btn').forEach(btn => btn.classList.remove('selected'));
+            document.querySelectorAll('.sticker-btn').forEach(btn => {
+                btn.style.borderColor = '#ddd';
+                btn.style.transform = 'scale(1)';
+            });
+            
+            if (type === 'color') {
+                selectedColor = value;
+                element.classList.add('selected');
+            } else {
+                selectedSticker = value;
+                element.style.borderColor = '#d4af37';
+                element.style.transform = 'scale(1.2)';
+            }
+        }
+
+        function paintOnCanvas(event) {
+            const area = document.getElementById('drawingArea');
+            const placeholder = document.getElementById('placeholder');
+            if (placeholder) placeholder.style.display = 'none';
+
+            const rect = area.getBoundingClientRect();
+            const x = event.clientX - rect.left;
+            const y = event.clientY - rect.top;
+
+            const element = document.createElement('div');
+            element.style.position = 'absolute';
+            element.style.left = (x - 15) + 'px';
+            element.style.top = (y - 15) + 'px';
+            
+            if (currentTool === 'color') {
+                element.style.width = '30px';
+                element.style.height = '30px';
+                element.style.backgroundColor = selectedColor;
+                element.style.borderRadius = '50%';
+            } else {
+                element.style.fontSize = '2em';
+                element.textContent = selectedSticker;
+            }
+            
+            area.appendChild(element);
+            vibrate(20);
+        }
+
+        function clearCanvas() {
+            const area = document.getElementById('drawingArea');
+            area.innerHTML = `
+                <div class="drawing-placeholder" id="placeholder">
+                    <div style="font-size: 3em;">🎨</div>
+                    <h4>¡Tu Lienzo Digital!</h4>
+                    <p>Selecciona color o sticker y toca aquí</p>
+                </div>
+            `;
+        }
+
+        function downloadImage(url, filename) {
+            // Crear enlace de descarga
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+            link.target = '_blank';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // Feedback
+            vibrate([50, 50, 50]);
+            alert('🎨 Descargando: ' + filename + '\n\nSi no se descarga automáticamente, se abrirá en nueva pestaña para que puedas guardarla manualmente.');
+        }
+
+        // JUEGOS (simplificados para ejemplo)
+        function initMemoryGame() {
+            const grid = document.getElementById('memoryGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            const icons = ['🎖️', '⚔️', '🇳🇮', '🪨'];
+            const cards = [...icons, ...icons].sort(() => Math.random() - 0.5);
+            cards.forEach(icon => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.textContent = '?';
+                card.onclick = function() {
+                    this.textContent = icon;
+                    vibrate(30);
+                };
+                grid.appendChild(card);
+            });
+        }
+
+        function initPuzzle() {
+            const grid = document.getElementById('puzzleGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            for (let i = 1; i <= 8; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'puzzle-piece';
+                piece.textContent = i;
+                grid.appendChild(piece);
+            }
+            const empty = document.createElement('div');
+            empty.className = 'puzzle-piece empty';
+            grid.appendChild(empty);
+        }
+
+        function setMemoryLevel(level) {
+            // Cambiar nivel
+        }
+
+        function startSequenceGame() {
+            alert('Juego de secuencia iniciado');
+        }
+
+        function handleSequenceClick(color) {
+            vibrate(30);
+        }
+
+        // INICIALIZAR
+        window.onload = function() {
+            // Cargar preferencias
+        };
+    </script>
+</body>
+</html>
